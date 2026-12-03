@@ -136,5 +136,11 @@ def home():
 def profile_photo():
     return send_from_directory(app.root_path, "pic.jpeg")
 
+
+@app.route("/portfolio.css")
+def portfolio_stylesheet():
+    return send_from_directory(app.root_path, "portfolio.css")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
