@@ -132,11 +132,6 @@ cv_data = {
 def home():
     return render_template("index.html", cv=cv_data)
 
-@app.route("/pic.jpeg")
-def profile_photo():
-    return send_from_directory(app.root_path, "pic.jpeg")
-
-
 @app.route("/portfolio.css")
 def portfolio_stylesheet():
     return send_from_directory(app.root_path, "portfolio.css")
