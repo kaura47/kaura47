@@ -372,35 +372,88 @@
             .hero-glass { animation: none; }
         }
     </style>
+    <link rel="stylesheet" href="{{ url_for('portfolio_stylesheet') }}">
 </head>
 <body>
 
     <header>
-        <div class="logo">{{ cv.short_name }}</div>
-        <nav>
+        <a class="logo" href="#home" aria-label="{{ cv.short_name }} home">
+            <span class="logo-mark" aria-hidden="true">MK</span>
+            <span class="logo-copy">{{ cv.short_name }}<small>PORTFOLIO / 2026</small></span>
+        </a>
+        <nav aria-label="Primary navigation">
             <ul>
-                <li><a href="#about">About</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#about">Profile</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#roadmap">Journey</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
+        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
     </header>
 
-    <section class="hero">
-        <div class="hero-glass">
-        <img class="profile-photo" src="{{ url_for('profile_photo') }}" alt="Portrait of {{ cv.name }}">
-        <h1>{{ cv.name }}</h1>
-        <p class="tagline">{{ cv.tagline }}</p>
-        <div class="badges">
-            {% for badge in cv.badges %}
-                <span class="badge">{{ badge }}</span>
-            {% endfor %}
+    <section class="hero" id="home">
+        <div class="hero-circuit" aria-hidden="true">
+            <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
+                <path d="M0 135h125l48 48h245"></path>
+                <path d="M0 535h150l48-48h215"></path>
+                <path d="M1200 108h-118l-48 48H850v68h-82"></path>
+                <path d="M1200 555h-132l-44-44H850v-66h-82"></path>
+                <path d="M520 0v92l42 42v42"></path>
+                <path d="M710 700v-90l-42-42v-38"></path>
+                <path d="M1200 335h-70l-38 38h-100"></path>
+                <circle cx="173" cy="183" r="3"></circle>
+                <circle cx="198" cy="487" r="3"></circle>
+                <circle cx="1034" cy="156" r="3"></circle>
+                <circle cx="1024" cy="511" r="3"></circle>
+                <circle cx="562" cy="134" r="3"></circle>
+                <circle cx="668" cy="568" r="3"></circle>
+            </svg>
         </div>
-        <a href="#contact" class="btn">Get In Touch</a>
+        <div class="hero-glass">
+            <div class="hero-copy">
+                <p class="availability"><i aria-hidden="true"></i> Finance / Cybersecurity / Data</p>
+                <p class="hero-name">{{ cv.name }}</p>
+                <h1 class="hero-title">
+                    <span>Accounting &amp;</span>
+                    <span class="outline">Finance</span>
+                    <span class="accent">Meets Tech</span>
+                </h1>
+                <p class="tagline">{{ cv.tagline }}</p>
+                <div class="badges">
+                    {% for badge in cv.badges %}
+                        <span class="badge">{{ badge }}</span>
+                    {% endfor %}
+                </div>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn">View my work <span aria-hidden="true">-&gt;</span></a>
+                    <a href="#contact" class="btn btn-ghost">Let's connect <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-stats" aria-label="Career highlights">
+                    <div><strong>HND</strong><span>ACCOUNTANCY</span></div>
+                    <div><strong>2019</strong><span>SERVICE SINCE</span></div>
+                    <div><strong>CYBER</strong><span>TRAINING</span></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="portrait-frame">
+                    <img class="profile-photo" src="{{ url_for('profile_photo') }}" alt="Portrait of {{ cv.name }}">
+                    <div class="portrait-caption">
+                        <strong>{{ cv.short_name }}</strong>
+                        <span>ACCOUNTING / FINANCE / TECH</span>
+                    </div>
+                </div>
+                <div class="floating-panel panel-top">
+                    <i class="signal-dot" aria-hidden="true"></i>
+                    <div><strong>FINANCE &amp; CONTROL</strong><span>ANALYSIS / ACCOUNTABILITY</span></div>
+                </div>
+                <div class="floating-panel panel-bottom">
+                    <i class="signal-dot" aria-hidden="true"></i>
+                    <div><strong>CYBERSECURITY</strong><span>FOUNDATIONS IN PROGRESS</span></div>
+                </div>
+            </div>
         </div>
     </section>
 
