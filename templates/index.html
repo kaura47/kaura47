@@ -73,17 +73,6 @@
             animation: heroRise 0.8s ease both;
         }
 
-        .profile-photo {
-            width: 160px;
-            height: 160px;
-            margin-bottom: 1.25rem;
-            border: 4px solid rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center;
-            box-shadow: 0 0 0 8px rgba(255,255,255,0.08), 0 12px 32px rgba(0,0,0,0.28);
-        }
-
         @keyframes heroRise {
             from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
@@ -438,11 +427,18 @@
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="portrait-frame">
-                    <img class="profile-photo" src="{{ url_for('profile_photo') }}" alt="Portrait of {{ cv.name }}">
-                    <div class="portrait-caption">
-                        <strong>{{ cv.short_name }}</strong>
-                        <span>ACCOUNTING / FINANCE / TECH</span>
+                <div class="identity-panel" aria-hidden="true">
+                    <div class="identity-panel__header">
+                        <span class="identity-monogram">MK</span>
+                        <span class="identity-status"><i class="signal-dot"></i>PROFILE SIGNAL</span>
+                    </div>
+                    <div class="identity-orbit">
+                        <span class="identity-orbit__core">MK</span>
+                        <i class="identity-orbit__node"></i>
+                    </div>
+                    <div class="identity-panel__footer">
+                        <strong>FINANCE × TECHNOLOGY</strong>
+                        <span>ACCOUNTING / DATA / CYBER</span>
                     </div>
                 </div>
                 <div class="floating-panel panel-top">
