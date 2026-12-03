@@ -1,0 +1,572 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cv.name }} | Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #1b365d;
+            --accent-color: #2e7d32;
+            --tech-accent: #0284c7;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--bg-white); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+        nav a:hover { opacity: 0.8; text-decoration: underline; }
+
+        .hero {
+            background:
+                radial-gradient(ellipse at 18% 20%, rgba(14,165,233,0.22), transparent 38%),
+                radial-gradient(ellipse at 85% 85%, rgba(99,102,241,0.2), transparent 40%),
+                linear-gradient(135deg, var(--primary-color) 0%, #0f2342 100%);
+            color: var(--bg-white);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .hero-glass {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255,255,255,0.26);
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+            animation: heroRise 0.8s ease both;
+        }
+
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 1.25rem;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 0 0 8px rgba(255,255,255,0.08), 0 12px 32px rgba(0,0,0,0.28);
+        }
+
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        .hero .tagline { font-size: 1.15rem; color: #cbd5e1; margin-bottom: 1.5rem; }
+        .hero .badges { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .badge {
+            background-color: rgba(255, 255, 255, 0.12);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--tech-accent);
+            color: var(--bg-white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn:hover { background-color: #0369a1; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 3.5rem 5%; }
+        section { margin-bottom: 3.5rem; }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--tech-accent);
+            display: inline-block;
+        }
+
+        .about-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .skills-grid, .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-box, .roadmap-card {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .skill-box { border-top: 4px solid var(--primary-color); }
+        .skill-box.tech { border-top-color: var(--tech-accent); }
+        .skill-box.soft { border-top-color: var(--accent-color); }
+        .skill-box h3 { margin-bottom: 1rem; font-size: 1.15rem; color: var(--primary-color); }
+        .skill-box ul { list-style-position: inside; }
+        .skill-box li { margin-bottom: 0.4rem; }
+
+        .timeline-item {
+            background: var(--bg-white);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-color); }
+        .timeline-date {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--tech-accent);
+            background: #e0f2fe;
+            padding: 0.2rem 0.65rem;
+            border-radius: 4px;
+        }
+
+        .timeline-subtitle { font-weight: 600; color: var(--text-muted); margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .timeline-item ul { margin-left: 1.25rem; }
+        .timeline-item li { margin-bottom: 0.35rem; }
+        .education-group-title { margin: 0 0 1rem; color: var(--primary-color); font-size: 1.2rem; }
+        .education-group-title:not(:first-of-type) { margin-top: 2rem; }
+
+        .roadmap-card span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        .roadmap-card h3 { margin: 0.4rem 0 0.75rem; color: var(--primary-color); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .projects-showcase {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 2rem;
+            border: 1px solid rgba(148, 193, 255, 0.24);
+            border-radius: 24px;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(14, 165, 233, 0.24), transparent 42%),
+                radial-gradient(ellipse at 95% 100%, rgba(99, 102, 241, 0.22), transparent 45%),
+                linear-gradient(135deg, #0b1730, #122b4d 55%, #101a39);
+            box-shadow: 0 24px 60px rgba(15, 35, 66, 0.2);
+        }
+
+        .projects-showcase .section-title {
+            color: #f8fafc;
+            border-bottom-color: #38bdf8;
+        }
+
+        .project-card {
+            position: relative;
+            min-height: 260px;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.07));
+            padding: 1.75rem;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.28);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-style: preserve-3d;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            inset: -40% -20% auto;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(125,211,252,0.32), transparent 68%);
+            transform: translateY(-100%);
+            animation: projectGlow 5s ease-in-out infinite;
+        }
+
+        .project-card:nth-child(2)::before { animation-delay: 1.6s; }
+        .project-card:nth-child(3)::before { animation-delay: 3.2s; }
+
+        .project-card:hover {
+            box-shadow: 0 22px 48px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .project-status {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #bbf7d0;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .project-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 rgba(34,197,94,0.5);
+            animation: statusPulse 1.8s infinite;
+        }
+
+        .project-card h3 {
+            position: relative;
+            margin: 1rem 0 0.75rem;
+            color: #f8fafc;
+            font-size: 1.25rem;
+        }
+
+        .project-card p {
+            position: relative;
+            color: #dbeafe;
+        }
+
+        .project-tags {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .project-tags span {
+            padding: 0.35rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(125,211,252,0.14);
+            border: 1px solid rgba(186,230,253,0.25);
+            color: #bae6fd;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes statusPulse {
+            0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+            100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+        }
+
+        @keyframes projectGlow {
+            0%, 20% { transform: translateY(-100%) rotate(0deg); }
+            55%, 75% { transform: translateY(230%) rotate(12deg); }
+            100% { transform: translateY(-100%) rotate(0deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project-card, .reveal { transition: none; }
+            .project-card::before, .project-status::before { animation: none; }
+        }
+
+        @media (max-width: 600px) {
+            .projects-showcase { padding: 1.25rem; }
+        }
+
+        .contact-box {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+            font-weight: 500;
+        }
+        .contact-info a { color: var(--tech-accent); text-decoration: none; }
+
+        footer {
+            background-color: var(--primary-color);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 1.5rem 5%;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column; gap: 0.75rem; }
+            .hero h1 { font-size: 1.9rem; }
+            .hero-glass { padding: 2rem 1.25rem; border-radius: 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-glass { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">{{ cv.short_name }}</div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-glass">
+        <img class="profile-photo" src="{{ url_for('profile_photo') }}" alt="Portrait of {{ cv.name }}">
+        <h1>{{ cv.name }}</h1>
+        <p class="tagline">{{ cv.tagline }}</p>
+        <div class="badges">
+            {% for badge in cv.badges %}
+                <span class="badge">{{ badge }}</span>
+            {% endfor %}
+        </div>
+        <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <section id="about">
+            <h2 class="section-title">Professional Profile</h2>
+            <div class="about-card">
+                <p>{{ cv.summary }}</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Accounting &amp; Finance</h3>
+                    <ul>
+                        {% for item in cv.skills.accounting %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="skill-box tech">
+                    <h3>Digital &amp; Tech Skills</h3>
+                    <ul>
+                        {% for item in cv.skills.tech %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="skill-box soft">
+                    <h3>Leadership &amp; Discipline</h3>
+                    <ul>
+                        {% for item in cv.skills.leadership %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Service &amp; Experience</h2>
+            {% for exp in cv.experience %}
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">{{ exp.role }}</span>
+                    <span class="timeline-date">{{ exp.period }}</span>
+                </div>
+                <div class="timeline-subtitle">{{ exp.organization }}</div>
+                <ul>
+                    {% for point in exp.highlights %}
+                        <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Education &amp; Training</h2>
+            <h3 class="education-group-title">Military Courses &amp; Training</h3>
+            {% for edu in cv.military_courses %}
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">{{ edu.qualification }}</span>
+                    <span class="timeline-date">{{ edu.year }}</span>
+                </div>
+                <div class="timeline-subtitle">{{ edu.institution }}</div>
+                <p>{{ edu.details }}</p>
+            </div>
+            {% endfor %}
+
+            <h3 class="education-group-title">Civil Education</h3>
+            {% for edu in cv.civil_education %}
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">{{ edu.qualification }}</span>
+                    <span class="timeline-date">{{ edu.year }}</span>
+                </div>
+                <div class="timeline-subtitle">{{ edu.institution }}</div>
+                <p>{{ edu.details }}</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section id="projects">
+            <div class="projects-showcase">
+                <h2 class="section-title">Projects &amp; Practice</h2>
+                <div class="projects-grid">
+                    {% for project in cv.projects %}
+                    <article class="project-card reveal">
+                        <span class="project-status">{{ project.status }}</span>
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.description }}</p>
+                        <div class="project-tags">
+                            {% for tag in project.tags %}
+                            <span>{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap">
+            <h2 class="section-title">Digital Transition Roadmap</h2>
+            <div class="roadmap-grid">
+                {% for item in cv.roadmap %}
+                <div class="roadmap-card">
+                    <span>{{ item.phase }}</span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact &amp; Personal Info</h2>
+            <div class="contact-box">
+                <p>Interested in connecting regarding accounting, cybersecurity, or data analysis opportunities? Reach out below.</p>
+                <div class="contact-info">
+                    <span><strong>Location:</strong> {{ cv.contact.location }}</span>
+                    <span><strong>Email:</strong> <a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a></span>
+                    <span><strong>Phone:</strong> {{ cv.contact.phone }}</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 {{ cv.name }}. Built with Python &amp; Flask.</p>
+    </footer>
+
+    <script>
+        const revealItems = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.project-card').forEach((card) => {
+                card.addEventListener('mousemove', (event) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (event.clientX - rect.left) / rect.width - 0.5;
+                    const y = (event.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(700px) rotateY(${x * 5}deg) rotateX(${y * -5}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
